@@ -3,10 +3,22 @@ import { AppInput } from "./app-input";
 import { AppTextarea } from "./app-textarea";
 import { AppButton } from "./app-button";
 import { AppText } from "./app-text";
+import type { TaskDTO } from "@/customTypes/task";
 
-const AppForm = () => {
-  const [task, setTask] = useState("");
+interface AppFormProps {
+  addTask?: (task: Partial<TaskDTO>) => void; 
+}
+
+const AppForm = ({addTask}: AppFormProps) => {
+  const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
+
+  const handleAddClick = () => {
+    if (!title.trim()) return;
+    addTask?.({ title, description });
+    setTitle("");
+    setDescription("");
+  };
 
   return (
     <form>
@@ -16,9 +28,9 @@ const AppForm = () => {
       <div className="mb-4">
         <AppInput
           type="text" 
-          value={task}
+          value={title}
           placeholder="Title"
-          onChange={(e) => setTask(e.target.value)}
+          onChange={(e) => setTitle(e.target.value)}
         />
       </div>
       <div className="mb-4">
@@ -30,7 +42,7 @@ const AppForm = () => {
         />
       </div>
       <div className="flex justify-end">
-        <AppButton>Add</AppButton>
+        <AppButton onClick={handleAddClick}>Add</AppButton>
       </div>
     </form>
   )

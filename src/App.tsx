@@ -1,6 +1,5 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import './App.css';
-import Todo from './components/feature/todo';
+import Todo from './feature/task-list';
 
 function App() {
   return (
