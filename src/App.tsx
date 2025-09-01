@@ -1,11 +1,11 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import Todo from './feature/task-list';
+import TaskList from './feature/task-list';
 
 function App() {
   return (
     <Router>
       <Routes>
-        <Route path="/" element={<Todo />} />
+        <Route path="/" element={<TaskList />} />
       </Routes>
     </Router>
   );
